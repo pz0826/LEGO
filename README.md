@@ -86,9 +86,10 @@ entails part-whole and spatial relationships. The `teatime` and
 `kitchen` cases use the LERF `teatime` and `waldo_kitchen` scenes; `bonsai` and `counter` use the
 corresponding Mip-NeRF 360 scenes.
 
-To evaluate on the CoR benchmark, first place these four source scenes under `lerf/` and `mipnerf360/` as shown above,
-then place the separately released annotation directory at `<dataset_root>/cor`. The CoR scene
-configs resolve each logical benchmark scene to its source RGB/COLMAP directory automatically.
+To evaluate on the CoR benchmark, download the annotations from [Google Drive](https://drive.google.com/drive/folders/1hpuLBeH6CTDWLMg_F7teCfcN8gjPblfP?usp=sharing). First place the four source scenes under `lerf/` and
+`mipnerf360/` as shown above, then place the extracted annotation directory at
+`<dataset_root>/cor`. The CoR scene configs resolve each logical benchmark scene to its source
+RGB/COLMAP directory automatically.
 
 ## 🔧 Training
 
