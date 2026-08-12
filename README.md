@@ -13,7 +13,7 @@ Official implementation of **LEGO: Leveled Language Gaussian Splatting**.
 ## 📖 Overview
 
 **TL;DR:** LEGO turns perspective-dependent, multi-granular 2D masks into a unified leveled 3D
-Gaussian field for multi-granular open-vocabulary scene understanding.
+Gaussian field for multi-granular open-vocabulary scene understanding. 
 
 Foundation models such as SAM expose rich object structures in individual images, but their masks
 are tied to viewpoint and lack cross-view granular consensus. Absolute physical scale is also an
