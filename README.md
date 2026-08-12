@@ -254,10 +254,10 @@ their upstream repositories and the license files under `third_party/`.
 ## 📇 Citation
 
 ```bibtex
-@inproceedings{peng2026lego,
+@article{peng2026lego,
   title={LEGO: Leveled Language Gaussian Splatting},
   author={Peng, Yuning and Wang, Haiping and Liu, Yuan and Lu, Yipeng and Dong, Zhen and Yang, Bisheng},
-  booktitle={European Conference on Computer Vision (ECCV)},
+  journal={arXiv preprint arXiv:2608.10057},
   year={2026}
 }
 ```
