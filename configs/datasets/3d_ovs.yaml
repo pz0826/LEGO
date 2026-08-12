@@ -1,0 +1,28 @@
+dataset:
+  directory: 3d-ovs
+  evaluation:
+    protocol: 3d_ovs
+    evaluator: benchmarks/3D-OVS/eval_3d-ovs.py
+    labels: 3d-ovs/label
+data:
+  factor: 4
+sam:
+  pred_iou: 0.88
+  stability: 0.95
+mast3r:
+  winsize: 40
+  refid: 10
+hierarchy:
+  num_levels: 4
+clustering:
+  end_level: 4
+gaussian:
+  init: both  # Alternatives: sfm, mast3r, random.
+  depth_loss: false  # Set true to enable depth supervision.
+  normal_loss: false  # Set true to enable normal supervision.
+  distortion_loss: false  # Set true to enable distortion regularization.
+evaluation:
+  # 3D-OVS queries target the first object-level decomposition. Keep all four
+  # levels in the scene tree for hierarchical viewing and open-vocabulary use.
+  num_levels: 1
+  level_selection_margin: 0.0

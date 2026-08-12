@@ -1,0 +1,10 @@
+include:
+  - ../../base.yaml
+  - ../../presets/paper.yaml
+  - ../../datasets/spin_nerf.yaml
+scene:
+  dataset: spin_nerf
+  name: Truck
+evaluation:
+  scenes:
+    - Truck (Tanks & Temples)

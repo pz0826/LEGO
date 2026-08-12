@@ -1,0 +1,128 @@
+paths:
+  data_root: ${env:LEGO_DATA_ROOT,${repo}/data}
+  output_root: ${env:LEGO_OUTPUT_ROOT,${repo}/outputs}
+  checkpoint_root: ${env:LEGO_CHECKPOINT_ROOT,${repo}/checkpoints}
+
+data:
+  factor: 4
+  eval_mode: false  # Set true to hold out every test_every-th frame from training.
+  test_every: 30  # Validation preview cadence; no frames are withheld when eval_mode is false.
+
+sam:
+  backend: sam1  # Alternative: sam2 (requires its optional dependency and checkpoint).
+  model: vit_h  # SAM1 alternatives: vit_l, vit_b (with a matching checkpoint).
+  checkpoint: sam_vit_h_4b8939.pth
+  pred_iou: 0.88
+  stability: 0.95
+  points_per_side: 32
+  min_mask_region_area: 200
+
+mast3r:
+  checkpoint: MASt3R_ViTLarge_BaseDecoder_512_catmlpdpt_metric.pth
+  retrieval_checkpoint: MASt3R_ViTLarge_BaseDecoder_512_catmlpdpt_metric_retrieval_trainingfree.pth
+  retrieval_codebook: MASt3R_ViTLarge_BaseDecoder_512_catmlpdpt_metric_retrieval_codebook.pkl  # Auto-discovered beside the retrieval checkpoint.
+  scene_graph: retrieval  # Alternatives: complete, swin, logwin, oneref.
+  winsize: 40
+  refid: 10
+  min_confidence: 1.5
+  lr1: 0.07
+  niter1: 300
+  lr2: 0.01
+  niter2: 300
+
+leveling:
+  depth_tolerance: 0.02
+  depth_accuracy_threshold: 0.2
+  voxel_size: 0.05
+  sampling_ratio_scale: 50.0
+  scale_method: std_3d  # Alternatives: bounding_sphere, pca_bbox.
+  samples_per_mask: 3
+
+gaussian:
+  init: both  # Alternatives: sfm, mast3r, random.
+  poses: colmap  # Alternative: mast3r when gaussian.init=mast3r.
+  init_num_points: 500000
+  mast3r_min_confidence: 1.5
+  sample_type: adaptive  # Alternative: random; applies only to MASt3R points.
+  voxel_size: 0.02
+  sampling_ratio_scale: 50.0
+  rgb_steps: 30000
+  depth_loss: true  # Set false to disable depth supervision.
+  normal_loss: true  # Set false to disable normal supervision.
+  distortion_loss: true  # Set false to disable distortion regularization.
+
+hierarchy:
+  num_levels: 8  # Learned scene levels 1..L; level 0 is reserved and has no feature channel.
+  feature_dim: 8
+  sampled_levels: 4
+  feature_steps: 10000
+  enable_rfn_loss: true  # Set false to disable RFN loss.
+  rfn_weight: 1.0
+  enable_point_norm_loss: false  # Set true to penalize feature-norm error.
+  point_norm_weight: 1.0
+  enable_l2_loss: true  # Set false to disable positive-pair L2 loss.
+  l2_weight: 0.5
+  smooth: true  # Set false to skip KNN feature smoothing.
+  normalize_points: true  # Set false to keep unconstrained per-level feature norms.
+
+clustering:
+  end_level: 6  # Inclusive; scene root 0 is implicit and clustering starts at level 1.
+  sample_ratio: 0.1
+  min_cluster_size: 50  # HDBSCAN minimum cluster size for scene level 1.
+  min_samples: 5  # HDBSCAN core density for scene level 1 and the recursive starting value.
+  point_threshold: 1000
+  use_spatial: false  # Set true to append XYZ to HDBSCAN features; label propagation remains geometry-aware.
+  spatial_weight: 1.0
+  spatial_smooth: true  # Set false to skip first-level spatial KNN label smoothing.
+  smooth_k: 5
+  use_umap: true  # Set false to cluster in the learned feature space directly.
+  umap_dim: 4
+  umap_neighbors: 15
+  umap_min_dist: 0.01
+  recursive_sample_limit: 100000  # Set 0 to fit recursive UMAP/HDBSCAN on every point.
+
+semantics:
+  factor: null  # Defaults to data.factor; override when semantic crops use another resolution.
+  top_frames: 10
+  ioc_threshold: 0.0
+  match_in_batches: false  # Set true to batch SAM-to-cluster mask matching.
+
+evaluation:
+  factor: null  # Defaults to data.factor; may differ from the training resolution.
+  smoothing_kernel_ratio: 0.0535  # LERF/Mip-NeRF 360 kernel width relative to the rendered short side.
+  cluster_threshold: 0.9
+  level: 1  # Used by single-level protocols such as NVOS and SPin-NeRF.
+  nvos_mode: 3d  # Alternative: 2d feature-similarity evaluation.
+  top_k: 1
+  auto_select: false  # Set true to select levels/clusters from the protocol's input annotation.
+  cluster_score_ratio: 0.05  # NVOS relative score cutoff for adding another cluster.
+  level_score_margin: 0.02  # NVOS coarser-level preference within this relative score margin.
+  mask_threshold: 0.5
+  mask_thresholds: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]  # SPIn-NeRF auto-selection alternatives.
+
+reasoning:
+  llm:
+    model: openai/gpt-5.6-luna
+    base_url: https://openrouter.ai/api/v1
+    temperature: 0.0
+    max_tokens: 1024
+  graph:
+    voxel_size_ratio: 0.005
+    contact_distance_ratio: 0.02
+    neighbor_k: 64
+    max_object_neighbors: 16
+  search:
+    top_k: 50
+    result_k: 10
+    seed_object_k: 12
+    seed_nodes_per_object: 3
+    anchor_weight: 0.35
+    relation_weight: 0.15
+    similarity_score_mode: minmax  # Alternatives: relation_adaptive or raw.
+    result_score_ratio: 0.9
+    object_consistent_results: false  # Set true to restrict results to the best object root.
+
+viewer:
+  port: 8080
+  enable_query: true  # Set false to disable text-query controls.
+  enable_scene_graph: false  # Set true to enable relation-aware chain search.

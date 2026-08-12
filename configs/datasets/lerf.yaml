@@ -1,0 +1,29 @@
+dataset:
+  directory: lerf
+  evaluation:
+    protocol: lerf
+    evaluator: benchmarks/LERF/eval_lerf.py
+    labels: lerf/label
+data:
+  factor: 1
+sam:
+  pred_iou: 0.7
+  stability: 0.8
+mast3r:
+  winsize: 40
+  refid: 10
+gaussian:
+  init: sfm  # Alternatives: both (COLMAP + MASt3R), mast3r, random.
+  depth_loss: false
+  normal_loss: false
+  distortion_loss: false
+hierarchy:
+  num_levels: 8
+clustering:
+  end_level: 6
+  point_threshold: 0
+semantics:
+  factor: 1
+evaluation:
+  factor: 1
+  num_levels: 3

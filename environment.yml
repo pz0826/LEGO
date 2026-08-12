@@ -1,0 +1,28 @@
+name: lego
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip>=24
+  - cmake>=3.24
+  - ninja
+  - cython
+  - gcc_linux-64=11
+  - gxx_linux-64=11
+  - pytorch::pytorch=2.5.1
+  - pytorch::torchvision=0.20.1
+  - pytorch::pytorch-cuda=12.1
+  - numpy=2.0.1
+  - scipy=1.15.*
+  - scikit-learn=1.6.*
+  - scikit-image=0.25.*
+  - pillow
+  - matplotlib
+  - tqdm
+  - pyyaml
+  - imageio
+  - ffmpeg
+  - pip:
+      - -r requirements.txt

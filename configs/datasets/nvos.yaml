@@ -1,0 +1,33 @@
+dataset:
+  directory: llff
+  evaluation:
+    protocol: nvos
+    evaluator: benchmarks/NVOS/eval_nvos.py
+    labels: llff/NVOS
+data:
+  factor: 2
+sam:
+  pred_iou: 0.7
+  stability: 0.8
+mast3r:
+  winsize: 40
+  refid: 10
+hierarchy:
+  num_levels: 4
+  feature_steps: 7000
+clustering:
+  end_level: 4
+  point_threshold: 500
+  use_spatial: true  # Set false to cluster without XYZ features.
+  spatial_weight: 1.0
+  spatial_smooth: false  # Set true to enable first-level KNN label smoothing.
+gaussian:
+  depth_loss: false  # Set true to enable depth supervision.
+  normal_loss: false  # Set true to enable normal supervision.
+  distortion_loss: false  # Set true to enable distortion regularization.
+evaluation:
+  auto_select: true  # Set false to use the fixed level/top_k values below.
+  level: 1
+  top_k: 3
+  cluster_score_ratio: 0.05
+  level_score_margin: 0.02

@@ -1,0 +1,12 @@
+include:
+  - ../../base.yaml
+  - ../../presets/paper.yaml
+  - ../../datasets/mipnerf360.yaml
+  - ../../datasets/cor.yaml
+scene:
+  dataset: cor
+  name: counter
+  data_name: counter
+evaluation:
+  factor: 2
+  data_scene: counter

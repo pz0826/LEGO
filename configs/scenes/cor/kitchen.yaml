@@ -1,0 +1,12 @@
+include:
+  - ../../base.yaml
+  - ../../presets/paper.yaml
+  - ../../datasets/lerf.yaml
+  - ../../datasets/cor.yaml
+scene:
+  dataset: cor
+  name: kitchen
+  data_name: waldo_kitchen
+evaluation:
+  factor: 1
+  data_scene: waldo_kitchen

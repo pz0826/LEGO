@@ -1,0 +1,15 @@
+include:
+  - ../../base.yaml
+  - ../../presets/paper.yaml
+  - ../../datasets/3d_ovs.yaml
+scene:
+  dataset: 3d_ovs
+  name: bed
+gaussian:
+  # Geometry regularization is needed to preserve the coarse object partition.
+  depth_loss: true  # Set false to disable depth supervision.
+  normal_loss: true  # Set false to disable normal supervision.
+  distortion_loss: true  # Set false to disable distortion regularization.
+evaluation:
+  num_levels: 4
+  level_selection_margin: 0.005

@@ -1,0 +1,6 @@
+hierarchy:
+  num_levels: 8
+  feature_dim: 8
+  sampled_levels: 4
+clustering:
+  end_level: 6

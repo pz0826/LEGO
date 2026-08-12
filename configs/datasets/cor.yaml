@@ -1,0 +1,8 @@
+dataset:
+  evaluation:
+    protocol: cor
+    evaluator: benchmarks/LERF/eval_cor.py
+    labels: cor/labels
+evaluation:
+  graph_mode: typed  # Alternative: flat, for the legacy graph ablation only.
+  cor_threshold: 0.9

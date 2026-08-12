@@ -1,0 +1,10 @@
+include:
+  - ../../base.yaml
+  - ../../presets/paper.yaml
+  - ../../datasets/3d_ovs.yaml
+scene:
+  dataset: 3d_ovs
+  name: sofa
+evaluation:
+  num_levels: 4
+  level_selection_margin: 0.005

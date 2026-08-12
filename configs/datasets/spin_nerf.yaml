@@ -1,0 +1,32 @@
+dataset:
+  directory: SPin-NeRF
+  evaluation:
+    protocol: spin_nerf
+    evaluator: benchmarks/Spin-NeRF/eval_spinnerf.py
+    labels: SPin-NeRF/label
+data:
+  factor: 2
+sam:
+  pred_iou: 0.7
+  stability: 0.8
+mast3r:
+  winsize: 40
+  refid: 10
+hierarchy:
+  num_levels: 4
+  feature_steps: 7000
+clustering:
+  end_level: 4
+  point_threshold: 0
+  use_spatial: false  # Set true to append XYZ features during HDBSCAN.
+  spatial_smooth: true  # Set false to skip first-level KNN label smoothing.
+  smooth_k: 5
+gaussian:
+  depth_loss: false  # Set true to enable depth supervision.
+  normal_loss: false  # Set true to enable normal supervision.
+  distortion_loss: false  # Set true to enable distortion regularization.
+evaluation:
+  auto_select: true  # Set false to use the fixed level/top_k values below.
+  level: 1
+  top_k: 20
+  mask_thresholds: [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9]
