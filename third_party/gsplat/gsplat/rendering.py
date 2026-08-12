@@ -1,3 +1,5 @@
+# Modified for LEGO (2026): support direct feature colors in 2DGS without spherical harmonics.
+
 import math
 from typing import Dict, Optional, Tuple
 

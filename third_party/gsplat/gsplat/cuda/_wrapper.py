@@ -1,3 +1,5 @@
+# Modified for LEGO (2026): improve diagnostics for 2DGS color-shape validation.
+
 import math
 import warnings
 from dataclasses import dataclass

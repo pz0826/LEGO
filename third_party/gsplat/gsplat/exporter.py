@@ -1,3 +1,5 @@
+# Modified for LEGO (2026): support flattened scales when exporting 2D Gaussian splats.
+
 import math
 import struct
 from io import BytesIO
